@@ -69,4 +69,28 @@ public class IntegrationTests
         Assert.Contains("NAT type", result.StdOut);
         Assert.Contains("P2P", result.StdOut);
     }
+
+    [TestMethod]
+    public async Task InvokeIpConnectivityHelp()
+    {
+        var result = await _program.TestRunAsync(["quality", "ip-connectivity", "--help"]);
+        Assert.AreEqual(0, result.ProgramReturn);
+        Assert.Contains("IP connectivity", result.StdOut);
+    }
+
+    [TestMethod]
+    public async Task InvokeGameReliabilityHelp()
+    {
+        var result = await _program.TestRunAsync(["quality", "game-reliability", "--help"]);
+        Assert.AreEqual(0, result.ProgramReturn);
+        Assert.Contains("UDP packet loss", result.StdOut);
+    }
+
+    [TestMethod]
+    public async Task InvokeAllTestsHelp()
+    {
+        var result = await _program.TestRunAsync(["quality", "all", "--help"]);
+        Assert.AreEqual(0, result.ProgramReturn);
+        Assert.Contains("Run all network quality tests", result.StdOut);
+    }
 }
